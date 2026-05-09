@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Habilidades Socioemocionais e Cyberbullying — Uninove</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --blue-dark: #1A3A6B;
+    --blue-mid: #2E6DB4;
+    --blue-light: #4AABDB;
+    --green-dark: #1A7A4A;
+    --green-mid: #5CB85C;
+    --yellow: #F4A623;
+    --red: #E85D4A;
+    --purple: #9B59B6;
+    --teal: #1ABC9C;
+    --bg: #f0f4f9;
+    --white: #fff;
+    --card-shadow: 0 2px 8px rgba(26,58,107,0.08);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); min-height: 100vh; }
+
+  /* ── VIEWS ── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── LANDING ── */
+  #v-landing {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0a1628, #1A3A6B 50%, #0a2040);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    font-family: Georgia, serif;
+  }
+  #v-landing .glass {
+    max-width: 480px; width: 100%; text-align: center;
+    background: rgba(255,255,255,0.06); backdrop-filter: blur(12px);
+    border-radius: 24px; padding: 32px; border: 1px solid rgba(255,255,255,0.15);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(74,171,219,0.2); border: 1px solid rgba(74,171,219,0.4);
+    border-radius: 99px; padding: 4px 14px; margin-bottom: 16px;
+    font-size: 11px; letter-spacing: 3px; color: #4AABDB; text-transform: uppercase;
+  }
+  .landing-h1 { color: #fff; font-size: 22px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
+  .landing-h2 { color: #4AABDB; font-size: 17px; font-weight: 400; margin-bottom: 24px; }
+  .term-box {
+    background: rgba(255,255,255,0.08); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 24px; text-align: left;
+    border-left: 3px solid #4AABDB;
+  }
+  .term-box p { color: rgba(255,255,255,0.85); font-size: 13px; line-height: 1.75; }
+  .deco-box {
+    background: rgba(255,255,255,0.05); border-radius: 16px;
+    padding: 20px 16px; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .deco-box .emoji { font-size: 44px; margin-bottom: 8px; }
+  .deco-box .subtitle { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .deco-box .caption { color: rgba(255,255,255,0.45); font-size: 11px; margin-bottom: 12px; }
+  .deco-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .deco-tag {
+    background: rgba(74,171,219,0.15); color: #4AABDB;
+    border-radius: 99px; padding: 3px 10px; font-size: 11px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2E6DB4, #1A3A6B);
+    color: #fff; border: none; border-radius: 14px; padding: 16px 20px;
+    font-size: 14px; font-weight: 700; cursor: pointer; width: 100%;
+    display: flex; align-items: center; gap: 10; margin-bottom: 10px; text-align: left;
+  }
+  .btn-primary.green { background: linear-gradient(135deg, #1A7A4A, #5CB85C); }
+  .btn-primary .btn-icon { font-size: 20px; flex-shrink: 0; }
+  .btn-primary .btn-arrow { margin-left: auto; }
+  .btn-primary .btn-sub { font-size: 11px; font-weight: 400; opacity: 0.8; }
+  .btn-admin {
+    background: transparent; color: rgba(255,255,255,0.4);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+    padding: 10px 20px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 4px;
+  }
+
+  /* ── ADMIN LOGIN ── */
+  #v-admin {
+    min-height: 100vh; background: linear-gradient(160deg, #0a1628, #1A3A6B);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; font-family: Georgia, serif;
+  }
+  .admin-box {
+    background: rgba(255,255,255,0.07); backdrop-filter: blur(12px);
+    border-radius: 20px; padding: 36px; max-width: 360px; width: 100%;
+    text-align: center; border: 1px solid rgba(255,255,255,0.15);
+  }
+  .admin-box h2 { color: #fff; font-size: 20px; margin-bottom: 6px; }
+  .admin-box p { color: rgba(255,255,255,0.55); font-size: 13px; margin-bottom: 24px; }
+  .pin-input {
+    width: 100%; background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2); border-radius: 10px;
+    padding: 12px 16px; font-size: 16px; color: #fff; text-align: center;
+    letter-spacing: 6px; margin-bottom: 8px; outline: none;
+  }
+  .pin-input.error { border-color: #E85D4A; }
+  .pin-error { color: #E85D4A; font-size: 12px; margin-bottom: 12px; }
+  .btn-login {
+    width: 100%; background: linear-gradient(135deg, #2E6DB4, #1A3A6B);
+    color: #fff; border: none; border-radius: 10px; padding: 12px;
+    font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 10px;
+  }
+  .btn-back { background: transparent; color: rgba(255,255,255,0.5); border: none; font-size: 13px; cursor: pointer; }
+
+  /* ── SUCCESS ── */
+  #v-success {
+    min-height: 100vh; background: linear-gradient(160deg, #0a1628, #1A3A6B);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; font-family: Georgia, serif;
+  }
+  .success-box {
+    background: rgba(255,255,255,0.07); backdrop-filter: blur(10px);
+    border-radius: 20px; padding: 40px; max-width: 400px; width: 100%;
+    text-align: center; border: 1px solid rgba(255,255,255,0.15);
+  }
+  .success-box .big-emoji { font-size: 56px; margin-bottom: 16px; }
+  .success-box h2 { color: #fff; font-size: 22px; margin-bottom: 10px; }
+  .success-box p { color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.7; }
+  .btn-home {
+    background: linear-gradient(135deg, #4AABDB, #2E6DB4); color: #fff; border: none;
+    border-radius: 10px; padding: 14px 28px; font-size: 14px; cursor: pointer;
+    margin-top: 20px; font-weight: 700;
+  }
+
+  /* ── FORMS (PRE/POS) ── */
+  .form-view { min-height: 100vh; background: var(--bg); }
+  .form-topbar {
+    background: linear-gradient(135deg, #1A3A6B, #2E6DB4);
+    padding: 14px 20px; display: flex; align-items: center; gap: 12px;
+  }
+  .form-topbar.green { background: linear-gradient(135deg, #1A7A4A, #5CB85C); }
+  .topbar-back {
+    background: rgba(255,255,255,0.15); border: none; color: #fff;
+    border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 12px;
+  }
+  .topbar-label { color: rgba(255,255,255,0.7); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; }
+  .topbar-title { color: #fff; font-weight: 700; font-size: 15px; }
+  .form-body { max-width: 560px; margin: 0 auto; padding: 20px 16px; }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-labels { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .progress-labels span { font-size: 12px; color: #666; }
+  .progress-labels .pct { color: var(--blue-dark); font-weight: 700; }
+  .progress-labels .pct.green { color: var(--green-dark); }
+  .progress-track { background: #e0e7ef; border-radius: 99px; height: 6px; }
+  .progress-bar {
+    background: linear-gradient(90deg, #1A3A6B, #4AABDB);
+    border-radius: 99px; height: 6px; transition: width 0.4s ease;
+  }
+  .progress-bar.green { background: linear-gradient(90deg, #1A7A4A, #5CB85C); }
+
+  /* Section header */
+  .sec-header {
+    background: linear-gradient(135deg, #1A3A6B, #2E6DB4);
+    border-radius: 10px; padding: 10px 16px; margin-bottom: 14px; margin-top: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-header.green { background: linear-gradient(135deg, #1A7A4A, #5CB85C); }
+  .sec-n {
+    background: rgba(255,255,255,0.25); border-radius: 20px;
+    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: #fff; font-weight: 800; font-size: 13px;
+  }
+  .sec-title { color: #fff; font-weight: 700; font-size: 14px; }
+
+  /* Card */
+  .card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: var(--card-shadow); margin-bottom: 16px; }
+
+  /* Radio / Checkbox */
+  .q-label { font-size: 13px; font-weight: 600; color: #333; display: block; margin-bottom: 2px; }
+  .q-label .req { color: #E85D4A; }
+  .options-wrap { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 5px; margin-bottom: 14px; }
+  .options-wrap.vertical { flex-direction: column; gap: 6px; }
+  .option-label { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13px; }
+  .option-label input[type=radio], .option-label input[type=checkbox] {
+    accent-color: #1A3A6B; width: 14px; height: 14px;
+  }
+
+  /* Likert */
+  .likert-row { margin-bottom: 10px; background: #f8f9fc; border-radius: 8px; padding: 8px 12px; }
+  .likert-question { font-size: 13px; color: #222; margin-bottom: 6px; font-weight: 500; }
+  .likert-inverted { font-size: 11px; color: #E85D4A; font-weight: 700; }
+  .likert-options { display: flex; gap: 4px; flex-wrap: wrap; }
+  .likert-opt { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; flex: 1; min-width: 65px; }
+  .likert-opt input { accent-color: currentColor; }
+  .likert-opt span { font-size: 10px; font-weight: 600; text-align: center; }
+
+  /* Scale5 */
+  .scale5-row { margin-bottom: 10px; background: #f8f9fc; border-radius: 8px; padding: 8px 12px; }
+  .scale5-question { font-size: 13px; color: #222; margin-bottom: 6px; font-weight: 500; }
+  .scale5-options { display: flex; gap: 4px; flex-wrap: wrap; }
+  .scale5-opt { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; flex: 1; min-width: 70px; }
+  .scale5-opt span { font-size: 10px; font-weight: 600; text-align: center; line-height: 1.2; }
+
+  /* Nav buttons */
+  .nav-btns { display: flex; gap: 10px; margin-top: 20px; }
+  .btn-back-form {
+    flex: 1; background: #fff; border-radius: 12px; padding: 14px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    color: #1A3A6B; border: 2px solid #1A3A6B;
+  }
+  .btn-back-form.green { color: #1A7A4A; border-color: #1A7A4A; }
+  .btn-next {
+    flex: 2; border: none; border-radius: 12px; padding: 14px;
+    font-size: 14px; font-weight: 700; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #1A3A6B, #2E6DB4);
+  }
+  .btn-next.green { background: linear-gradient(135deg, #1A7A4A, #5CB85C); }
+  .btn-next:disabled { background: #ccc; cursor: not-allowed; }
+  .btn-submit {
+    flex: 2; border: none; border-radius: 12px; padding: 14px;
+    font-size: 14px; font-weight: 700; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #1A7A4A, #5CB85C);
+  }
+  .btn-submit:disabled { background: #ccc; cursor: not-allowed; }
+
+  /* Review */
+  .review-row { display: flex; gap: 8px; border-bottom: 1px solid #f0f4f9; padding-bottom: 2px; font-size: 12px; line-height: 2; }
+  .review-key { color: #888; min-width: 150px; }
+  .review-val { color: #1A3A6B; font-weight: 600; }
+  .review-val.green { color: #1A7A4A; }
+  .anon-box { background: #EEF6FF; border-radius: 10px; padding: 10px 14px; margin-top: 14px; font-size: 12px; color: #1A3A6B; }
+  .anon-box.green { background: #EDFAF3; color: #1A7A4A; }
+
+  /* ── DASHBOARD ── */
+  #v-dash { min-height: 100vh; background: var(--bg); }
+  .dash-topbar {
+    background: linear-gradient(135deg, #1A3A6B, #2E6DB4);
+    padding: 16px 24px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .dash-topbar-label { color: rgba(255,255,255,0.7); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+  .dash-topbar-title { color: #fff; font-weight: 700; font-size: 17px; }
+  .dash-topbar-btns { display: flex; gap: 8px; }
+  .btn-clear { background: rgba(232,93,74,0.25); color: #ffb3aa; border: 1px solid rgba(232,93,74,0.4); border-radius: 8px; padding: 7px 14px; cursor: pointer; font-size: 12px; font-weight: 600; }
+  .btn-logout { background: rgba(255,255,255,0.15); color: #fff; border: none; border-radius: 8px; padding: 8px 16px; cursor: pointer; font-size: 12px; }
+  .dash-tabs { background: #fff; border-bottom: 1px solid #e0e7ef; padding: 0 24px; display: flex; gap: 0; overflow-x: auto; }
+  .dash-tab { padding: 14px 18px; border: none; border-bottom: 3px solid transparent; background: transparent; font-weight: 400; color: #666; cursor: pointer; font-size: 13px; white-space: nowrap; }
+  .dash-tab.active { font-weight: 700; }
+  .tab-badge { border-radius: 99px; padding: 1px 8px; font-size: 11px; margin-left: 4px; }
+  .dash-body { padding: 20px 16px; max-width: 980px; margin: 0 auto; }
+  .stats-row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .stat-card { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: var(--card-shadow); text-align: center; flex: 1; min-width: 100px; }
+  .stat-val { font-size: 26px; font-weight: 800; }
+  .stat-label { font-size: 11px; color: #666; margin-top: 2px; line-height: 1.3; }
+  .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .chart-card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: var(--card-shadow); margin-bottom: 0; }
+  .chart-card-title { font-size: 13px; font-weight: 700; color: #1A3A6B; margin-bottom: 4px; }
+  .chart-card-sub { font-size: 10px; color: #888; margin-bottom: 10px; }
+  .chart-card canvas { width: 100% !important; }
+  .empty-box { background: #fff; border-radius: 12px; padding: 40px; text-align: center; color: #888; }
+  .empty-box .big-emoji { font-size: 40px; margin-bottom: 12px; }
+
+  /* Contact / timing tables */
+  .data-table { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: var(--card-shadow); }
+  .data-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table thead tr { background: #1A3A6B; }
+  .data-table thead th { color: #fff; padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 600; }
+  .data-table tbody tr { border-bottom: 1px solid #f0f4f9; }
+  .data-table tbody tr:nth-child(even) { background: #f8f9fc; }
+  .data-table td { padding: 10px 14px; }
+  .data-table .td-num { color: #888; }
+  .data-table .td-bold { font-weight: 600; color: #1A3A6B; }
+  .data-table .td-foot { padding: 10px 14px; background: #f8f9fc; font-size: 12px; color: #888; }
+  .badge-pill { border-radius: 99px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+  .badge-wa { background: #e8f5e9; color: #1A7A4A; }
+  .badge-email { background: #e3f2fd; color: #1A3A6B; }
+  .badge-pre { background: #e3f2fd; color: #1A3A6B; }
+  .badge-pos { background: #e8f5e9; color: #1A7A4A; }
+  .warn-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 10px; padding: 10px 16px; margin-bottom: 16px; font-size: 13px; color: #856404; }
+  .info-box { background: #e8f0fe; border: 1px solid #c5d3f0; border-radius: 10px; padding: 10px 16px; margin-bottom: 16px; font-size: 13px; color: #1A3A6B; }
+
+  /* Clear modal */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+  .modal-box { background: #fff; border-radius: 16px; padding: 32px; max-width: 380px; width: 90%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .modal-box h3 { color: #1A3A6B; margin-bottom: 10px; }
+  .modal-box p { color: #666; font-size: 13px; line-height: 1.6; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 20px; }
+  .btn-cancel { flex: 1; background: #f0f4f9; border: none; border-radius: 10px; padding: 12px; cursor: pointer; font-weight: 600; color: #555; }
+  .btn-confirm { flex: 1; background: linear-gradient(135deg, #E85D4A, #c0392b); color: #fff; border: none; border-radius: 10px; padding: 12px; cursor: pointer; font-weight: 700; }
+
+  /* Step panels */
+  .step-panel { display: none; }
+  .step-panel.active { display: block; }
+
+  .helper-text { font-size: 12px; color: #666; margin-bottom: 12px; }
+  .checkbox-hint { font-size: 11px; color: #888; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ═══ LANDING ═══════════════════════════════════════════════════════════════ -->
+<div id="v-landing" class="view active">
+  <div style="min-height:100vh;background:linear-gradient(160deg,#0a1628,#1A3A6B 50%,#0a2040);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Georgia,serif;">
+    <div class="glass" style="max-width:480px;width:100%;text-align:center;background:rgba(255,255,255,0.06);backdrop-filter:blur(12px);border-radius:24px;padding:32px;border:1px solid rgba(255,255,255,0.15);">
+      <div class="badge">Pesquisa Acadêmica • Uninove</div>
+      <h1 class="landing-h1">Habilidades Socioemocionais</h1>
+      <h2 class="landing-h2">e Cyberbullying</h2>
+      <div class="term-box">
+        <p>Este questionário tem como objetivo compreender a percepção dos pais ou responsáveis sobre o uso da internet e habilidades socioemocionais dos adolescentes. As respostas são <strong style="color:#fff">anônimas</strong> e utilizadas apenas para fins acadêmicos.</p>
+      </div>
+      <div class="deco-box">
+        <div class="emoji">📱💬🛡️</div>
+        <div class="subtitle">Psicologia – Uninove</div>
+        <div class="caption">Projeto Integrador • Habilidades Socioemocionais e Cyberbullying</div>
+        <div class="deco-tags">
+          <span class="deco-tag">⏱ ~5 min</span>
+          <span class="deco-tag">🔒 Anônimo</span>
+          <span class="deco-tag">📊 2 formulários</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-direction:column;">
+        <button class="btn-primary" onclick="startPre()" style="display:flex;align-items:center;">
+          <span class="btn-icon">📋</span>
+          <div style="text-align:left;flex:1;">
+            <div>Questionário Inicial</div>
+            <div class="btn-sub">Preencher antes da atividade</div>
+          </div>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn-primary green" onclick="startPos()" style="display:flex;align-items:center;">
+          <span class="btn-icon">📋</span>
+          <div style="text-align:left;flex:1;">
+            <div>Questionário Final</div>
+            <div class="btn-sub">Preencher após a atividade</div>
+          </div>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn-admin" onclick="showView('v-admin')">🔐 Área Administrativa</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN LOGIN ══════════════════════════════════════════════════════════ -->
+<div id="v-admin" class="view">
+  <div style="min-height:100vh;background:linear-gradient(160deg,#0a1628,#1A3A6B);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Georgia,serif;">
+    <div class="admin-box">
+      <div style="font-size:44px;margin-bottom:12px">🔐</div>
+      <h2>Área Administrativa</h2>
+      <p>Insira o PIN para acessar o dashboard e os resultados da pesquisa.</p>
+      <input type="password" id="pin-input" class="pin-input" placeholder="PIN de acesso" maxlength="10"
+        onkeydown="if(event.key==='Enter')doAdminLogin()"/>
+      <p id="pin-error" class="pin-error" style="display:none">PIN incorreto. Tente novamente.</p>
+      <button class="btn-login" onclick="doAdminLogin()">Entrar no Dashboard</button>
+      <button class="btn-back" onclick="showView('v-landing')">← Voltar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SUCCESS ══════════════════════════════════════════════════════════════ -->
+<div id="v-success" class="view">
+  <div style="min-height:100vh;background:linear-gradient(160deg,#0a1628,#1A3A6B);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Georgia,serif;">
+    <div class="success-box">
+      <div class="big-emoji">✅</div>
+      <h2>Obrigado pela participação!</h2>
+      <p>Sua resposta foi registrada com sucesso e contribuirá para a pesquisa acadêmica sobre habilidades socioemocionais e cyberbullying.</p>
+      <button class="btn-home" onclick="showView('v-landing')">← Voltar ao início</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ QUESTIONÁRIO INICIAL ══════════════════════════════════════════════════ -->
+<div id="v-pre" class="view form-view">
+  <div class="form-topbar">
+    <button class="topbar-back" onclick="showView('v-landing')">←</button>
+    <div style="flex:1">
+      <div class="topbar-label">Uninove • Psicologia</div>
+      <div class="topbar-title">Questionário Inicial</div>
+    </div>
+  </div>
+  <div class="form-body">
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span id="pre-step-label">Etapa 1 de 6</span>
+        <span id="pre-pct" class="pct">17%</span>
+      </div>
+      <div class="progress-track"><div id="pre-bar" class="progress-bar" style="width:17%"></div></div>
+    </div>
+
+    <!-- Step 1: Perfil -->
+    <div id="pre-s1" class="step-panel active">
+      <div class="sec-header"><div class="sec-n">1</div><div class="sec-title">Perfil do Participante</div></div>
+      <div class="card">
+        <div style="margin-bottom:14px">
+          <label class="q-label">1. Gênero: <span class="req">*</span></label>
+          <div class="options-wrap" id="pre-genero"></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="q-label">2. Idade: <span class="req">*</span></label>
+          <div class="options-wrap" id="pre-idade"></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="q-label">3. Escolaridade: <span class="req">*</span></label>
+          <div class="options-wrap vertical" id="pre-escolaridade"></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="q-label">4. Relação com o adolescente: <span class="req">*</span></label>
+          <div class="options-wrap" id="pre-relacao"></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="q-label">5. Quantos filhos adolescentes você possui? <span class="req">*</span></label>
+          <div class="options-wrap" id="pre-num_filhos"></div>
+        </div>
+        <div>
+          <label class="q-label">6. Idade do(s) filho(s) adolescente(s): <span class="req">*</span></label>
+          <div class="checkbox-hint">✅ Pode marcar mais de uma opção</div>
+          <div class="options-wrap" id="pre-idade_filho"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Uso da Internet -->
+    <div id="pre-s2" class="step-panel">
+      <div class="sec-header"><div class="sec-n">2</div><div class="sec-title">Uso da Internet</div></div>
+      <div class="card">
+        <div style="margin-bottom:14px">
+          <label class="q-label">7. Horas de uso por dia: <span class="req">*</span></label>
+          <div class="options-wrap vertical" id="pre-horas_internet"></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="q-label">8. Principal uso da internet: <span class="req">*</span></label>
+          <div class="options-wrap" id="pre-uso_internet"></div>
+        </div>
+        <div>
+          <label class="q-label">9. Você supervisiona o uso da internet do seu filho(a)? <span class="req">*</span></label>
+          <div class="options-wrap" id="pre-supervisao"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Cyberbullying -->
+    <div id="pre-s3" class="step-panel">
+      <div class="sec-header"><div class="sec-n">3</div><div class="sec-title">Percepção sobre Cyberbullying</div></div>
+      <div class="card">
+        <div style="margin-bottom:14px">
+          <label class="q-label">10. Você sabe o que é cyberbullying? <span class="req">*</span></label>
+          <div class="options-wrap" id="pre-sabe_cyber"></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="q-label">11. Seu filho(a) pode estar exposto(a) a situações de cyberbullying? <span class="req">*</span></label>
+          <div class="options-wrap" id="pre-exposto_cyber"></div>
+        </div>
+        <div>
+          <label class="q-label">12. Seu filho(a) já relatou alguma experiência negativa no ambiente online? <span class="req">*</span></label>
+          <div class="options-wrap" id="pre-relatou_negativo"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: HSE -->
+    <div id="pre-s4" class="step-panel">
+      <div class="sec-header"><div class="sec-n">4</div><div class="sec-title">Habilidades Socioemocionais</div></div>
+      <p class="helper-text">Avalie com que frequência os comportamentos abaixo ocorrem com seu filho(a). Deixe em branco se não se sentir confortável para responder.</p>
+      <div class="card">
+        <div class="likert-row">
+          <div class="likert-question">13. Seu filho(a) expressa sentimentos de forma adequada.</div>
+          <div class="likert-options" id="pre-hse1"></div>
+        </div>
+        <div class="likert-row">
+          <div class="likert-question">14. Seu filho(a) demonstra empatia com outras pessoas.</div>
+          <div class="likert-options" id="pre-hse2"></div>
+        </div>
+        <div class="likert-row">
+          <div class="likert-question">15. Seu filho(a) lida bem com frustrações.</div>
+          <div class="likert-options" id="pre-hse3"></div>
+        </div>
+        <div class="likert-row">
+          <div class="likert-question">16. Seu filho(a) respeita opiniões diferentes nas redes sociais.</div>
+          <div class="likert-options" id="pre-hse4"></div>
+        </div>
+        <div class="likert-row">
+          <div class="likert-question">17. Seu filho(a) reage de forma impulsiva em situações online. <span class="likert-inverted">(item invertido)</span></div>
+          <div class="likert-options" id="pre-hse5"></div>
+        </div>
+        <div class="likert-row">
+          <div class="likert-question">18. Seu filho(a) resolve conflitos sem agressividade.</div>
+          <div class="likert-options" id="pre-hse6"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: Mediação -->
+    <div id="pre-s5" class="step-panel">
+      <div class="sec-header"><div class="sec-n">5</div><div class="sec-title">Mediação Parental</div></div>
+      <p class="helper-text">Avalie com que frequência você realiza as ações abaixo. Deixe em branco se não se sentir confortável para responder.</p>
+      <div class="card">
+        <div class="likert-row">
+          <div class="likert-question">19. Converso com meu filho(a) sobre comportamento na internet.</div>
+          <div class="likert-options" id="pre-mp1"></div>
+        </div>
+        <div class="likert-row">
+          <div class="likert-question">20. Oriento meu filho(a) sobre respeito nas redes sociais.</div>
+          <div class="likert-options" id="pre-mp2"></div>
+        </div>
+        <div class="likert-row">
+          <div class="likert-question">21. Consigo identificar sinais de sofrimento emocional no meu filho(a).</div>
+          <div class="likert-options" id="pre-mp3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6: Revisão -->
+    <div id="pre-s6" class="step-panel">
+      <div class="sec-header"><div class="sec-n">✓</div><div class="sec-title">Revisão e Envio</div></div>
+      <div class="card">
+        <div id="pre-review"></div>
+        <div class="anon-box">🔒 Suas respostas são anônimas e usadas somente para fins acadêmicos.</div>
+      </div>
+    </div>
+
+    <div class="nav-btns" id="pre-nav"></div>
+  </div>
+</div>
+
+<!-- ═══ QUESTIONÁRIO FINAL ════════════════════════════════════════════════════ -->
+<div id="v-pos" class="view form-view">
+  <div class="form-topbar green">
+    <button class="topbar-back" onclick="showView('v-landing')">←</button>
+    <div style="flex:1">
+      <div class="topbar-label">Uninove • Psicologia</div>
+      <div class="topbar-title">Questionário Final</div>
+    </div>
+  </div>
+  <div class="form-body">
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span id="pos-step-label">Etapa 1 de 5</span>
+        <span id="pos-pct" class="pct green">20%</span>
+      </div>
+      <div class="progress-track"><div id="pos-bar" class="progress-bar green" style="width:20%"></div></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="pos-s1" class="step-panel active">
+      <div class="sec-header green"><div class="sec-n">1</div><div class="sec-title">Percepção sobre a Atividade</div></div>
+      <div class="card">
+        <div class="scale5-row">
+          <div class="scale5-question">1. A atividade contribuiu para ampliar seu conhecimento sobre cyberbullying?</div>
+          <div class="scale5-options" id="pos-contribuiu"></div>
+        </div>
+        <div class="scale5-row">
+          <div class="scale5-question">2. Como você se sente em relação à orientação do uso da internet do seu filho(a)?</div>
+          <div class="scale5-options" id="pos-preparado"></div>
+        </div>
+        <div class="scale5-row">
+          <div class="scale5-question">3. A atividade trouxe reflexões sobre o comportamento online do seu filho(a)?</div>
+          <div class="scale5-options" id="pos-reflexoes"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="pos-s2" class="step-panel">
+      <div class="sec-header green"><div class="sec-n">2</div><div class="sec-title">Intenção de Ações Futuras</div></div>
+      <div class="card">
+        <div class="likert-row">
+          <div class="likert-question">4. Pretendo conversar com mais frequência com meu filho(a) sobre o uso da internet.</div>
+          <div class="likert-options" id="pos-intencao1"></div>
+        </div>
+        <div class="likert-row">
+          <div class="likert-question">5. Pretendo acompanhar mais o uso da internet do meu filho(a).</div>
+          <div class="likert-options" id="pos-intencao2"></div>
+        </div>
+        <div class="likert-row">
+          <div class="likert-question">6. Pretendo orientar meu filho(a) sobre respeito nas redes sociais.</div>
+          <div class="likert-options" id="pos-intencao3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="pos-s3" class="step-panel">
+      <div class="sec-header green"><div class="sec-n">3</div><div class="sec-title">Autoavaliação e Avaliação da Atividade</div></div>
+      <div class="card">
+        <div class="scale5-row">
+          <div class="scale5-question">7. Como você avalia sua compreensão sobre os riscos do ambiente digital?</div>
+          <div class="scale5-options" id="pos-autoaval"></div>
+        </div>
+        <div class="scale5-row">
+          <div class="scale5-question">8. Como você avalia a atividade realizada?</div>
+          <div class="scale5-options" id="pos-aval_ativ"></div>
+        </div>
+        <div style="margin-top:10px">
+          <label class="q-label">9. O conteúdo foi claro e de fácil compreensão? <span class="req">*</span></label>
+          <div class="options-wrap" id="pos-conteudo_claro"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="pos-s4" class="step-panel">
+      <div class="sec-header green"><div class="sec-n">4</div><div class="sec-title">Material Informativo</div></div>
+      <div class="card">
+        <div style="margin-bottom:14px">
+          <label class="q-label">10. Você gostaria de receber um material com orientações sobre o tema? <span class="req">*</span></label>
+          <div class="options-wrap" id="pos-quer_material"></div>
+        </div>
+        <div id="pos-contact-extra" style="display:none">
+          <div style="margin-bottom:14px">
+            <label class="q-label">11. Qual meio prefere para receber?</label>
+            <div class="options-wrap" id="pos-forma_contato"></div>
+          </div>
+          <div style="margin-bottom:14px">
+            <label class="q-label">12. Contato (opcional):</label>
+            <input type="text" id="pos-contato_info" placeholder="Ex: (11) 99999-9999 ou email@exemplo.com"
+              style="width:100%;border:1.5px solid #d0d8e8;border-radius:8px;padding:10px 12px;font-size:13px;margin-top:4px;box-sizing:border-box;"
+              oninput="posData.contato_info=this.value"/>
+          </div>
+          <div>
+            <label class="q-label">13. Autoriza o uso do contato para envio do material?</label>
+            <div class="options-wrap" id="pos-autoriza_contato"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: Revisão -->
+    <div id="pos-s5" class="step-panel">
+      <div class="sec-header green"><div class="sec-n">✓</div><div class="sec-title">Revisão e Envio</div></div>
+      <div class="card">
+        <div id="pos-review"></div>
+        <div class="anon-box green">🔒 Suas respostas são anônimas e usadas somente para fins acadêmicos.</div>
+      </div>
+    </div>
+
+    <div class="nav-btns" id="pos-nav"></div>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD ════════════════════════════════════════════════════════════ -->
+<div id="v-dash" class="view">
+  <div class="dash-topbar">
+    <div>
+      <div class="dash-topbar-label">🔐 Área Administrativa • Uninove</div>
+      <div class="dash-topbar-title">Dashboard de Resultados</div>
+    </div>
+    <div class="dash-topbar-btns">
+      <button class="btn-clear" onclick="confirmClear()">🗑 Limpar tudo</button>
+      <button class="btn-logout" onclick="doLogout()">Sair ←</button>
+    </div>
+  </div>
+
+  <!-- Clear modal -->
+  <div id="clear-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <div style="font-size:40px;margin-bottom:12px">⚠️</div>
+      <h3>Limpar todas as respostas?</h3>
+      <p>Esta ação irá apagar permanentemente <strong>todas as respostas</strong> coletadas (Iniciais e Finais). Não é possível desfazer.</p>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="document.getElementById('clear-modal').style.display='none'">Cancelar</button>
+        <button class="btn-confirm" id="btn-confirm-clear" onclick="doClear()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="dash-tabs">
+    <button class="dash-tab active" id="tab-pre" onclick="switchTab('pre')">📋 Questionário Inicial <span class="tab-badge" id="badge-pre" style="background:#1A3A6B;color:#fff">0</span></button>
+    <button class="dash-tab" id="tab-pos" onclick="switchTab('pos')">📋 Questionário Final <span class="tab-badge" id="badge-pos" style="background:#e0e7ef;color:#666">0</span></button>
+    <button class="dash-tab" id="tab-contacts" onclick="switchTab('contacts')">📇 Contatos <span class="tab-badge" id="badge-contacts" style="background:#e0e7ef;color:#666">0</span></button>
+    <button class="dash-tab" id="tab-timing" onclick="switchTab('timing')">⏱ Tempo de Resposta <span class="tab-badge" id="badge-timing" style="background:#e0e7ef;color:#666">0</span></button>
+  </div>
+
+  <div class="dash-body">
+    <!-- Pre tab -->
+    <div id="dash-pre" class="step-panel active">
+      <div class="stats-row" id="stats-pre"></div>
+      <div id="charts-pre" class="charts-grid"></div>
+    </div>
+    <!-- Pos tab -->
+    <div id="dash-pos" class="step-panel">
+      <div class="stats-row" id="stats-pos"></div>
+      <div id="charts-pos" class="charts-grid"></div>
+    </div>
+    <!-- Contacts tab -->
+    <div id="dash-contacts" class="step-panel">
+      <div class="warn-box">🔒 Estes contatos são visíveis apenas para administradores. Somente participantes que autorizaram o uso do contato aparecem aqui.</div>
+      <div id="contacts-table"></div>
+    </div>
+    <!-- Timing tab -->
+    <div id="dash-timing" class="step-panel">
+      <div class="info-box">⏱ Registros automáticos de data de início, horário de início e horário de envio de cada resposta.</div>
+      <div id="timing-table"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Constants ──────────────────────────────────────────────────────────────
+const ADMIN_PIN = "1234";
+const SK = "pesquisa-cb-v3";
+const COLORS = ["#1A3A6B","#2E6DB4","#4AABDB","#F4A623","#E85D4A","#5CB85C","#9B59B6","#1ABC9C"];
+const LC = ["#E85D4A","#F4A623","#F7C547","#5CB85C","#1A7A4A"];
+const LIKERT = ["Nunca","Raramente","Às vezes","Frequentemente","Sempre"];
+const CONTRIB = ["Não contribuiu","Contribuiu pouco","Contribuiu moderadamente","Contribuiu bastante","Contribuiu muito"];
+const PREP = ["Nada preparado","Pouco preparado","Moderadamente preparado","Bem preparado","Muito preparado"];
+const REFLX = ["Não trouxe","Trouxe poucas reflexões","Trouxe reflexões moderadas","Trouxe boas reflexões","Trouxe muitas reflexões"];
+const COMPRE = ["Não compreendo","Compreendo pouco","Compreendo moderadamente","Compreendo bem","Compreendo muito"];
+const AVAL = ["Ruim","Regular","Boa","Muito boa","Excelente"];
+
+// ── State ──────────────────────────────────────────────────────────────────
+let preStep = 1, posStep = 1;
+let startTs = null;
+let allResponses = [];
+let chartInstances = {};
+
+let preData = {genero:"",idade:"",escolaridade:"",relacao:"",num_filhos:"",idade_filho:[],horas_internet:"",uso_internet:"",supervisao:"",sabe_cyber:"",exposto_cyber:"",relatou_negativo:"",hse1:"",hse2:"",hse3:"",hse4:"",hse5:"",hse6:"",mp1:"",mp2:"",mp3:""};
+let posData = {contribuiu:"",preparado:"",reflexoes:"",intencao1:"",intencao2:"",intencao3:"",autoaval:"",aval_ativ:"",conteudo_claro:"",quer_material:"",forma_contato:"",contato_info:"",autoriza_contato:""};
+
+// ── Storage helpers ────────────────────────────────────────────────────────
+function storageKey(type, ts){ return `${SK}:${type}:${ts}`; }
+function getAllKeys(){
+  const keys = [];
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k && k.startsWith(SK+":")) keys.push(k);
+  }
+  return keys;
+}
+function saveResp(data, type){
+  const ts = Date.now();
+  const key = storageKey(type, ts);
+  const obj = {...data, _type:type, _ts: new Date().toISOString()};
+  localStorage.setItem(key, JSON.stringify(obj));
+}
+function loadResps(){
+  const keys = getAllKeys();
+  return keys.map(k => { try{ return JSON.parse(localStorage.getItem(k)); }catch{ return null; } }).filter(Boolean);
+}
+function clearAllResps(){
+  getAllKeys().forEach(k => localStorage.removeItem(k));
+}
+
+// ── View routing ──────────────────────────────────────────────────────────
+function showView(id){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ── Build radio group ─────────────────────────────────────────────────────
+function buildRadio(containerId, name, options, getValue, setValue){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = '';
+  options.forEach(opt => {
+    const label = document.createElement('label');
+    label.className = 'option-label';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = name;
+    input.value = opt;
+    input.checked = getValue() === opt;
+    input.addEventListener('change', () => { setValue(opt); updateNavButtons(); updateReview(); });
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(' '+opt));
+    el.appendChild(label);
+  });
+}
+
+function buildCheckbox(containerId, name, options, getValues, setValues){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = '';
+  options.forEach(opt => {
+    const label = document.createElement('label');
+    label.className = 'option-label';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.name = name;
+    input.value = opt;
+    input.checked = getValues().includes(opt);
+    input.addEventListener('change', () => {
+      const cur = getValues();
+      if(input.checked) setValues([...cur, opt]);
+      else setValues(cur.filter(v=>v!==opt));
+      updateNavButtons(); updateReview();
+    });
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(' '+opt));
+    el.appendChild(label);
+  });
+}
+
+function buildLikert(containerId, name, getValue, setValue){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = '';
+  LIKERT.forEach((opt, i) => {
+    const label = document.createElement('label');
+    label.className = 'likert-opt';
+    label.style.color = LC[i];
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = name;
+    input.value = opt;
+    input.checked = getValue() === opt;
+    input.style.accentColor = LC[i];
+    input.addEventListener('change', () => { setValue(opt); updateNavButtons(); updateReview(); });
+    const span = document.createElement('span');
+    span.textContent = opt;
+    span.style.color = LC[i];
+    label.appendChild(input);
+    label.appendChild(span);
+    el.appendChild(label);
+  });
+}
+
+function buildScale5(containerId, name, options, getValue, setValue){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = '';
+  const colors = ["#E85D4A","#F4A623","#F7C547","#5CB85C","#1A7A4A"];
+  options.forEach((opt, i) => {
+    const label = document.createElement('label');
+    label.className = 'scale5-opt';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = name;
+    input.value = opt;
+    input.checked = getValue() === opt;
+    input.style.accentColor = colors[i];
+    input.addEventListener('change', () => { setValue(opt); updateNavButtons(); updateReview(); });
+    const span = document.createElement('span');
+    span.textContent = opt;
+    span.style.color = colors[i];
+    label.appendChild(input);
+    label.appendChild(span);
+    el.appendChild(label);
+  });
+}
+
+// ── PRE form setup ─────────────────────────────────────────────────────────
+function initPreForm(){
+  buildRadio('pre-genero','g1',["Feminino","Masculino","Prefiro não informar","Outro"],()=>preData.genero,v=>{preData.genero=v;});
+  buildRadio('pre-idade','g2',["25–30","31–40","41–50","50+"],()=>preData.idade,v=>{preData.idade=v;});
+  buildRadio('pre-escolaridade','g3',["Ensino fundamental","Ensino médio","Ensino superior","Pós-graduação"],()=>preData.escolaridade,v=>{preData.escolaridade=v;});
+  buildRadio('pre-relacao','g4',["Mãe","Pai","Responsável legal","Outro"],()=>preData.relacao,v=>{preData.relacao=v;});
+  buildRadio('pre-num_filhos','g5',["1","2","3 ou mais"],()=>preData.num_filhos,v=>{preData.num_filhos=v;});
+  buildCheckbox('pre-idade_filho','g6',["12–13","14–15","16–17"],()=>preData.idade_filho,v=>{preData.idade_filho=v;});
+  buildRadio('pre-horas_internet','u1',["Menos de 1h","1 a 3h","4 a 6h","Mais de 6h","Não sei informar"],()=>preData.horas_internet,v=>{preData.horas_internet=v;});
+  buildRadio('pre-uso_internet','u2',["Redes sociais","Jogos online","Estudos","Outros"],()=>preData.uso_internet,v=>{preData.uso_internet=v;});
+  buildRadio('pre-supervisao','u3',["Sempre","Às vezes","Nunca"],()=>preData.supervisao,v=>{preData.supervisao=v;});
+  buildRadio('pre-sabe_cyber','c1',["Sim","Já ouvi falar","Não"],()=>preData.sabe_cyber,v=>{preData.sabe_cyber=v;});
+  buildRadio('pre-exposto_cyber','c2',["Sim","Talvez","Não"],()=>preData.exposto_cyber,v=>{preData.exposto_cyber=v;});
+  buildRadio('pre-relatou_negativo','c3',["Sim","Não","Prefiro não responder"],()=>preData.relatou_negativo,v=>{preData.relatou_negativo=v;});
+  buildLikert('pre-hse1','h1',()=>preData.hse1,v=>{preData.hse1=v;});
+  buildLikert('pre-hse2','h2',()=>preData.hse2,v=>{preData.hse2=v;});
+  buildLikert('pre-hse3','h3',()=>preData.hse3,v=>{preData.hse3=v;});
+  buildLikert('pre-hse4','h4',()=>preData.hse4,v=>{preData.hse4=v;});
+  buildLikert('pre-hse5','h5',()=>preData.hse5,v=>{preData.hse5=v;});
+  buildLikert('pre-hse6','h6',()=>preData.hse6,v=>{preData.hse6=v;});
+  buildLikert('pre-mp1','m1',()=>preData.mp1,v=>{preData.mp1=v;});
+  buildLikert('pre-mp2','m2',()=>preData.mp2,v=>{preData.mp2=v;});
+  buildLikert('pre-mp3','m3',()=>preData.mp3,v=>{preData.mp3=v;});
+}
+
+// ── POS form setup ─────────────────────────────────────────────────────────
+function initPosForm(){
+  buildScale5('pos-contribuiu','p1',CONTRIB,()=>posData.contribuiu,v=>{posData.contribuiu=v;});
+  buildScale5('pos-preparado','p2',PREP,()=>posData.preparado,v=>{posData.preparado=v;});
+  buildScale5('pos-reflexoes','p3',REFLX,()=>posData.reflexoes,v=>{posData.reflexoes=v;});
+  buildLikert('pos-intencao1','i1',()=>posData.intencao1,v=>{posData.intencao1=v;});
+  buildLikert('pos-intencao2','i2',()=>posData.intencao2,v=>{posData.intencao2=v;});
+  buildLikert('pos-intencao3','i3',()=>posData.intencao3,v=>{posData.intencao3=v;});
+  buildScale5('pos-autoaval','a1',COMPRE,()=>posData.autoaval,v=>{posData.autoaval=v;});
+  buildScale5('pos-aval_ativ','a2',AVAL,()=>posData.aval_ativ,v=>{posData.aval_ativ=v;});
+  buildRadio('pos-conteudo_claro','a3',["Sim","Parcialmente","Não"],()=>posData.conteudo_claro,v=>{posData.conteudo_claro=v;});
+  buildRadio('pos-quer_material','m1',["Sim","Não"],()=>posData.quer_material,v=>{
+    posData.quer_material=v;
+    document.getElementById('pos-contact-extra').style.display = v==="Sim"?"block":"none";
+  });
+  buildRadio('pos-forma_contato','m2',["WhatsApp","E-mail"],()=>posData.forma_contato,v=>{posData.forma_contato=v;});
+  buildRadio('pos-autoriza_contato','m3',["Sim","Não"],()=>posData.autoriza_contato,v=>{posData.autoriza_contato=v;});
+}
+
+// ── Navigation ─────────────────────────────────────────────────────────────
+function canPreNext(){
+  if(preStep===1) return preData.genero&&preData.idade&&preData.escolaridade&&preData.relacao&&preData.num_filhos&&preData.idade_filho.length>0;
+  if(preStep===2) return preData.horas_internet&&preData.uso_internet&&preData.supervisao;
+  if(preStep===3) return preData.sabe_cyber&&preData.exposto_cyber&&preData.relatou_negativo;
+  return true;
+}
+function canPosNext(){
+  if(posStep===1) return posData.contribuiu&&posData.preparado&&posData.reflexoes;
+  if(posStep===2) return posData.intencao1&&posData.intencao2&&posData.intencao3;
+  if(posStep===3) return posData.autoaval&&posData.aval_ativ&&posData.conteudo_claro;
+  if(posStep===4) return !!posData.quer_material;
+  return true;
+}
+
+function setPreStep(s){
+  document.querySelectorAll('[id^="pre-s"]').forEach(el=>el.classList.remove('active'));
+  document.getElementById('pre-s'+s).classList.add('active');
+  preStep = s;
+  const pct = Math.round((s/6)*100);
+  document.getElementById('pre-step-label').textContent = `Etapa ${s} de 6`;
+  document.getElementById('pre-pct').textContent = pct+'%';
+  document.getElementById('pre-bar').style.width = pct+'%';
+  updateNavButtons();
+  if(s===6) buildPreReview();
+  window.scrollTo(0,0);
+}
+function setPosStep(s){
+  document.querySelectorAll('[id^="pos-s"]').forEach(el=>el.classList.remove('active'));
+  document.getElementById('pos-s'+s).classList.add('active');
+  posStep = s;
+  const pct = Math.round((s/5)*100);
+  document.getElementById('pos-step-label').textContent = `Etapa ${s} de 5`;
+  document.getElementById('pos-pct').textContent = pct+'%';
+  document.getElementById('pos-bar').style.width = pct+'%';
+  updateNavButtons();
+  if(s===5) buildPosReview();
+  window.scrollTo(0,0);
+}
+
+function updateNavButtons(){
+  renderPreNav();
+  renderPosNav();
+}
+function updateReview(){
+  if(preStep===6) buildPreReview();
+  if(posStep===5) buildPosReview();
+}
+
+function renderPreNav(){
+  const nav = document.getElementById('pre-nav');
+  const ok = canPreNext();
+  let html = '';
+  if(preStep>1) html += `<button class="btn-back-form" onclick="setPreStep(${preStep-1})">← Voltar</button>`;
+  if(preStep<6){
+    html += `<button class="btn-next${ok?'':''}" onclick="${ok?`setPreStep(${preStep+1})`:''}" ${ok?'':'disabled'}>Próxima etapa →</button>`;
+  } else {
+    html += `<button class="btn-submit" onclick="submitPre()">✅ Enviar</button>`;
+  }
+  nav.innerHTML = html;
+}
+function renderPosNav(){
+  const nav = document.getElementById('pos-nav');
+  const ok = canPosNext();
+  let html = '';
+  if(posStep>1) html += `<button class="btn-back-form green" onclick="setPosStep(${posStep-1})">← Voltar</button>`;
+  if(posStep<5){
+    html += `<button class="btn-next green" onclick="${ok?`setPosStep(${posStep+1})`:''}" ${ok?'':'disabled'}>Próxima etapa →</button>`;
+  } else {
+    html += `<button class="btn-submit" onclick="submitPos()">✅ Enviar</button>`;
+  }
+  nav.innerHTML = html;
+}
+
+function buildPreReview(){
+  const rows = [
+    ["Gênero",preData.genero],["Idade",preData.idade],["Escolaridade",preData.escolaridade],
+    ["Relação",preData.relacao],["Filhos",preData.num_filhos],
+    ["Idade(s) filho(s)",(preData.idade_filho||[]).join(", ")],
+    ["Horas internet",preData.horas_internet],["Uso principal",preData.uso_internet],
+    ["Supervisão",preData.supervisao],["Sabe cyberbullying",preData.sabe_cyber],
+    ["Filho exposto",preData.exposto_cyber],["Relatou negativo",preData.relatou_negativo]
+  ];
+  document.getElementById('pre-review').innerHTML = rows.filter(([,v])=>v).map(([k,v])=>`<div class="review-row"><span class="review-key">${k}:</span><span class="review-val">${v}</span></div>`).join('');
+}
+function buildPosReview(){
+  const rows = [
+    ["Contribuiu",posData.contribuiu],["Preparado",posData.preparado],["Reflexões",posData.reflexoes],
+    ["Intenção 1",posData.intencao1],["Intenção 2",posData.intencao2],["Intenção 3",posData.intencao3],
+    ["Autoaval.",posData.autoaval],["Avaliação",posData.aval_ativ],["Conteúdo claro",posData.conteudo_claro],
+    ["Quer material",posData.quer_material]
+  ];
+  document.getElementById('pos-review').innerHTML = rows.filter(([,v])=>v).map(([k,v])=>`<div class="review-row"><span class="review-key">${k}:</span><span class="review-val green">${v}</span></div>`).join('');
+}
+
+// ── Submit ────────────────────────────────────────────────────────────────
+function submitPre(){
+  const endTs = new Date().toISOString();
+  saveResp({...preData, _startTs:startTs, _endTs:endTs}, "pre");
+  showView('v-success');
+}
+function submitPos(){
+  const endTs = new Date().toISOString();
+  saveResp({...posData, _startTs:startTs, _endTs:endTs}, "pos");
+  showView('v-success');
+}
+
+// ── Start forms ────────────────────────────────────────────────────────────
+function startPre(){
+  preData = {genero:"",idade:"",escolaridade:"",relacao:"",num_filhos:"",idade_filho:[],horas_internet:"",uso_internet:"",supervisao:"",sabe_cyber:"",exposto_cyber:"",relatou_negativo:"",hse1:"",hse2:"",hse3:"",hse4:"",hse5:"",hse6:"",mp1:"",mp2:"",mp3:""};
+  startTs = new Date().toISOString();
+  initPreForm();
+  setPreStep(1);
+  showView('v-pre');
+}
+function startPos(){
+  posData = {contribuiu:"",preparado:"",reflexoes:"",intencao1:"",intencao2:"",intencao3:"",autoaval:"",aval_ativ:"",conteudo_claro:"",quer_material:"",forma_contato:"",contato_info:"",autoriza_contato:""};
+  startTs = new Date().toISOString();
+  initPosForm();
+  setPosStep(1);
+  document.getElementById('pos-contact-extra').style.display='none';
+  showView('v-pos');
+}
+
+// ── Admin ──────────────────────────────────────────────────────────────────
+function doAdminLogin(){
+  const pin = document.getElementById('pin-input').value;
+  if(pin === ADMIN_PIN){
+    document.getElementById('pin-error').style.display='none';
+    document.getElementById('pin-input').classList.remove('error');
+    document.getElementById('pin-input').value='';
+    allResponses = loadResps();
+    renderDashboard();
+    showView('v-dash');
+  } else {
+    document.getElementById('pin-error').style.display='block';
+    document.getElementById('pin-input').classList.add('error');
+    document.getElementById('pin-input').value='';
+  }
+}
+function doLogout(){ showView('v-landing'); }
+function confirmClear(){ document.getElementById('clear-modal').style.display='flex'; }
+function doClear(){
+  clearAllResps();
+  allResponses = [];
+  document.getElementById('clear-modal').style.display='none';
+  renderDashboard();
+}
+
+// ── Dashboard ──────────────────────────────────────────────────────────────
+function switchTab(id){
+  ['pre','pos','contacts','timing'].forEach(t=>{
+    const btn = document.getElementById('tab-'+t);
+    const panel = document.getElementById('dash-'+t);
+    btn.classList.toggle('active', t===id);
+    panel.classList.toggle('active', t===id);
+  });
+  const tabColors = {pre:'#1A3A6B',pos:'#1A7A4A',contacts:'#2E6DB4',timing:'#F4A623'};
+  ['pre','pos','contacts','timing'].forEach(t=>{
+    const btn = document.getElementById('tab-'+t);
+    const badge = document.getElementById('badge-'+t);
+    if(t===id){
+      btn.style.color = tabColors[t];
+      btn.style.borderBottomColor = tabColors[t];
+      badge.style.background = tabColors[t];
+      badge.style.color = '#fff';
+    } else {
+      btn.style.color = '#666';
+      btn.style.borderBottomColor = 'transparent';
+      badge.style.background = '#e0e7ef';
+      badge.style.color = '#666';
+    }
+  });
+}
+
+function countField(arr, field){
+  const c = {};
+  arr.forEach(r => {
+    const v = Array.isArray(r[field]) ? r[field].join(", ") : r[field];
+    if(v) c[v] = (c[v]||0)+1;
+  });
+  return c;
+}
+function countMulti(arr, field){
+  const c = {};
+  arr.forEach(r => {
+    const vals = Array.isArray(r[field]) ? r[field] : [r[field]].filter(Boolean);
+    vals.forEach(v => { if(v) c[v] = (c[v]||0)+1; });
+  });
+  return c;
+}
+function likertAvg(arr, field){
+  const map = {"Nunca":1,"Raramente":2,"Às vezes":3,"Frequentemente":4,"Sempre":5};
+  const vals = arr.map(r=>map[r[field]]).filter(Boolean);
+  return vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : null;
+}
+function fmt(ts){ if(!ts)return"–"; const d=new Date(ts); return d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}); }
+function dur(s,e){ if(!s||!e)return"–"; const m=Math.round((new Date(e)-new Date(s))/60000); return m<1?"< 1 min":`${m} min`; }
+
+function makeChart(canvasId, config){
+  if(chartInstances[canvasId]) { chartInstances[canvasId].destroy(); delete chartInstances[canvasId]; }
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  chartInstances[canvasId] = new Chart(canvas, config);
+}
+
+function renderDashboard(){
+  const preR = allResponses.filter(r=>r._type==="pre");
+  const posR = allResponses.filter(r=>r._type==="pos");
+  const contacts = posR.filter(r=>r.contato_info&&r.contato_info.trim()&&r.autoriza_contato==="Sim");
+
+  document.getElementById('badge-pre').textContent = preR.length;
+  document.getElementById('badge-pos').textContent = posR.length;
+  document.getElementById('badge-contacts').textContent = contacts.length;
+  document.getElementById('badge-timing').textContent = allResponses.length;
+
+  // ── PRE stats
+  const statsPreEl = document.getElementById('stats-pre');
+  statsPreEl.innerHTML = `
+    <div class="stat-card"><div class="stat-val" style="color:#1A3A6B">${preR.length}</div><div class="stat-label">Respostas Iniciais</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:#2E6DB4">${preR.length?Math.round(preR.filter(r=>r.sabe_cyber==="Sim").length/preR.length*100)+'%':"–"}</div><div class="stat-label">Conhecem Cyberbullying</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:#4AABDB">${preR.length?Math.round(preR.filter(r=>r.supervisao==="Sempre").length/preR.length*100)+'%':"–"}</div><div class="stat-label">Supervisionam Sempre</div></div>
+  `;
+
+  const chartsPreEl = document.getElementById('charts-pre');
+  if(preR.length===0){
+    chartsPreEl.innerHTML='<div class="empty-box" style="grid-column:1/-1"><div class="big-emoji">📭</div><p>Nenhuma resposta do Questionário Inicial registrada.</p></div>';
+  } else {
+    chartsPreEl.innerHTML = [
+      {id:'c-genero',title:'Gênero dos Responsáveis',field:'genero',type:'pie'},
+      {id:'c-escolar',title:'Escolaridade',field:'escolaridade',type:'bar-h'},
+      {id:'c-horas',title:'Horas Diárias de Internet',field:'horas_internet',type:'bar'},
+      {id:'c-superv',title:'Supervisão do Uso de Internet',field:'supervisao',type:'pie'},
+      {id:'c-cyber',title:'Conhecimento sobre Cyberbullying',field:'sabe_cyber',type:'bar'},
+      {id:'c-exposto',title:'Filho Exposto a Cyberbullying?',field:'exposto_cyber',type:'pie'},
+      {id:'c-idfil',title:'Idade(s) do(s) filho(s)',field:'idade_filho',type:'bar-multi',sub:'Participantes podem marcar mais de uma opção'},
+      {id:'c-hse',title:'HSE — Média por item',type:'hse-avg',sub:'HSE1=Sentimentos, HSE2=Empatia, HSE3=Frustrações, HSE4=Opiniões, HSE5=Impulsividade*, HSE6=Conflitos'},
+      {id:'c-mp',title:'Mediação Parental — Média por item',type:'mp-avg',sub:'MP1=Comportamento, MP2=Respeito nas redes, MP3=Sofrimento emocional'},
+    ].map(c=>`<div class="chart-card"><div class="chart-card-title">${c.title}</div>${c.sub?`<div class="chart-card-sub">${c.sub}</div>`:''}<canvas id="${c.id}" height="180"></canvas></div>`).join('');
+
+    setTimeout(() => {
+      const generoData = countField(preR,'genero');
+      makeChart('c-genero',{type:'pie',data:{labels:Object.keys(generoData),datasets:[{data:Object.values(generoData),backgroundColor:COLORS}]},options:{plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10}}}}}});
+
+      const escolarData = countField(preR,'escolaridade');
+      makeChart('c-escolar',{type:'bar',data:{labels:Object.keys(escolarData),datasets:[{data:Object.values(escolarData),backgroundColor:'#2E6DB4',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{ticks:{font:{size:9}}}}}});
+
+      const horasData = countField(preR,'horas_internet');
+      makeChart('c-horas',{type:'bar',data:{labels:Object.keys(horasData),datasets:[{data:Object.values(horasData),backgroundColor:'#4AABDB',borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9}}},y:{ticks:{font:{size:10}}}}}});
+
+      const supervData = countField(preR,'supervisao');
+      makeChart('c-superv',{type:'pie',data:{labels:Object.keys(supervData),datasets:[{data:Object.values(supervData),backgroundColor:COLORS}]},options:{plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10}}}}}});
+
+      const cyberData = countField(preR,'sabe_cyber');
+      makeChart('c-cyber',{type:'bar',data:{labels:Object.keys(cyberData),datasets:[{data:Object.values(cyberData),backgroundColor:'#1A3A6B',borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{ticks:{font:{size:10}}}}}});
+
+      const expostoData = countField(preR,'exposto_cyber');
+      makeChart('c-exposto',{type:'pie',data:{labels:Object.keys(expostoData),datasets:[{data:Object.values(expostoData),backgroundColor:[COLORS[4],COLORS[3],COLORS[1]]}]},options:{plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10}}}}}});
+
+      const idFilData = countMulti(preR,'idade_filho');
+      makeChart('c-idfil',{type:'bar',data:{labels:Object.keys(idFilData),datasets:[{data:Object.values(idFilData),backgroundColor:'#9B59B6',borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{ticks:{font:{size:10}}}}}});
+
+      const hseFields=['hse1','hse2','hse3','hse4','hse5','hse6'];
+      const hseAvgs = hseFields.map(f=>parseFloat(likertAvg(preR,f))||0);
+      makeChart('c-hse',{type:'bar',data:{labels:['HSE1','HSE2','HSE3','HSE4','HSE5','HSE6'],datasets:[{data:hseAvgs,backgroundColor:LC,borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{min:0,max:5,ticks:{font:{size:10}}}}}});
+
+      const mpFields=['mp1','mp2','mp3'];
+      const mpAvgs = mpFields.map(f=>parseFloat(likertAvg(preR,f))||0);
+      makeChart('c-mp',{type:'bar',data:{labels:['MP1','MP2','MP3'],datasets:[{data:mpAvgs,backgroundColor:COLORS,borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{min:0,max:5,ticks:{font:{size:10}}}}}});
+    }, 50);
+  }
+
+  // ── POS stats
+  const statsPosEl = document.getElementById('stats-pos');
+  statsPosEl.innerHTML = `
+    <div class="stat-card"><div class="stat-val" style="color:#1A7A4A">${posR.length}</div><div class="stat-label">Respostas Finais</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:#5CB85C">${posR.length?Math.round(posR.filter(r=>r.aval_ativ==="Excelente"||r.aval_ativ==="Muito boa").length/posR.length*100)+'%':"–"}</div><div class="stat-label">Avaliaram Muito boa/Excelente</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:#4AABDB">${posR.length?Math.round(posR.filter(r=>r.quer_material==="Sim").length/posR.length*100)+'%':"–"}</div><div class="stat-label">Querem Material</div></div>
+  `;
+
+  const chartsPosEl = document.getElementById('charts-pos');
+  if(posR.length===0){
+    chartsPosEl.innerHTML='<div class="empty-box" style="grid-column:1/-1"><div class="big-emoji">📭</div><p>Nenhuma resposta do Questionário Final registrada.</p></div>';
+  } else {
+    chartsPosEl.innerHTML = [
+      {id:'cp-contrib',title:'Atividade ampliou conhecimento?',field:'contribuiu',type:'bar-h'},
+      {id:'cp-prep',title:'Preparo para orientar o filho',field:'preparado',type:'bar-h'},
+      {id:'cp-reflx',title:'Reflexões sobre comportamento online',field:'reflexoes',type:'bar-h'},
+      {id:'cp-aval',title:'Avaliação geral da atividade',field:'aval_ativ',type:'pie'},
+      {id:'cp-claro',title:'Conteúdo foi claro?',field:'conteudo_claro',type:'pie'},
+      {id:'cp-intenc',title:'Intenção de ações futuras — Médias',type:'intenc-avg',sub:'Item 1=Conversar mais, Item 2=Acompanhar mais, Item 3=Orientar sobre respeito'},
+      {id:'cp-compre',title:'Compreensão sobre riscos digitais',field:'autoaval',type:'bar-h'},
+      {id:'cp-mat',title:'Quer receber material informativo?',field:'quer_material',type:'pie'},
+    ].map(c=>`<div class="chart-card"><div class="chart-card-title">${c.title}</div>${c.sub?`<div class="chart-card-sub">${c.sub}</div>`:''}<canvas id="${c.id}" height="200"></canvas></div>`).join('');
+
+    setTimeout(() => {
+      const contrib = countField(posR,'contribuiu');
+      makeChart('cp-contrib',{type:'bar',data:{labels:Object.keys(contrib),datasets:[{data:Object.values(contrib),backgroundColor:'#1A3A6B',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9}}},y:{ticks:{font:{size:8}}}}}});
+
+      const prep = countField(posR,'preparado');
+      makeChart('cp-prep',{type:'bar',data:{labels:Object.keys(prep),datasets:[{data:Object.values(prep),backgroundColor:'#2E6DB4',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9}}},y:{ticks:{font:{size:8}}}}}});
+
+      const reflx = countField(posR,'reflexoes');
+      makeChart('cp-reflx',{type:'bar',data:{labels:Object.keys(reflx),datasets:[{data:Object.values(reflx),backgroundColor:'#4AABDB',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9}}},y:{ticks:{font:{size:8}}}}}});
+
+      const aval = countField(posR,'aval_ativ');
+      makeChart('cp-aval',{type:'pie',data:{labels:Object.keys(aval),datasets:[{data:Object.values(aval),backgroundColor:COLORS}]},options:{plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10}}}}}});
+
+      const claro = countField(posR,'conteudo_claro');
+      makeChart('cp-claro',{type:'pie',data:{labels:Object.keys(claro),datasets:[{data:Object.values(claro),backgroundColor:[COLORS[2],COLORS[3],COLORS[4]]}]},options:{plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10}}}}}});
+
+      const intAvgs=[likertAvg(posR,'intencao1'),likertAvg(posR,'intencao2'),likertAvg(posR,'intencao3')].map(v=>parseFloat(v)||0);
+      makeChart('cp-intenc',{type:'bar',data:{labels:['Item 1','Item 2','Item 3'],datasets:[{data:intAvgs,backgroundColor:'#5CB85C',borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}}},y:{min:0,max:5,ticks:{font:{size:10}}}}}});
+
+      const compre = countField(posR,'autoaval');
+      makeChart('cp-compre',{type:'bar',data:{labels:Object.keys(compre),datasets:[{data:Object.values(compre),backgroundColor:'#9B59B6',borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:9}}},y:{ticks:{font:{size:8}}}}}});
+
+      const mat = countField(posR,'quer_material');
+      makeChart('cp-mat',{type:'pie',data:{labels:Object.keys(mat),datasets:[{data:Object.values(mat),backgroundColor:[COLORS[2],COLORS[4]]}]},options:{plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10}}}}}});
+    }, 50);
+  }
+
+  // ── Contacts
+  const contactsEl = document.getElementById('contacts-table');
+  if(contacts.length===0){
+    contactsEl.innerHTML='<div class="empty-box"><div class="big-emoji">📭</div><p>Nenhum contato coletado ainda.</p></div>';
+  } else {
+    contactsEl.innerHTML = `<div class="data-table"><table>
+      <thead><tr><th>#</th><th>Contato</th><th>Meio</th><th>Data/Hora</th></tr></thead>
+      <tbody>${contacts.map((c,i)=>`<tr>
+        <td class="td-num">${i+1}</td>
+        <td class="td-bold">${c.contato_info}</td>
+        <td><span class="badge-pill ${c.forma_contato==='WhatsApp'?'badge-wa':'badge-email'}">${c.forma_contato||'–'}</span></td>
+        <td style="color:#555">${fmt(c._ts)}</td>
+      </tr>`).join('')}</tbody>
+    </table><div class="td-foot">Total: ${contacts.length} contato(s) coletado(s)</div></div>`;
+  }
+
+  // ── Timing
+  const timingEl = document.getElementById('timing-table');
+  if(allResponses.length===0){
+    timingEl.innerHTML='<div class="empty-box"><div class="big-emoji">📭</div><p>Nenhuma resposta registrada ainda.</p></div>';
+  } else {
+    timingEl.innerHTML = `<div class="data-table"><table>
+      <thead><tr><th>#</th><th>Tipo</th><th>Início</th><th>Envio</th><th>Duração</th></tr></thead>
+      <tbody>${allResponses.map((r,i)=>`<tr>
+        <td class="td-num">${i+1}</td>
+        <td><span class="badge-pill ${r._type==='pre'?'badge-pre':'badge-pos'}">${r._type==='pre'?'Inicial':'Final'}</span></td>
+        <td style="color:#555">${fmt(r._startTs)}</td>
+        <td style="color:#555">${fmt(r._endTs||r._ts)}</td>
+        <td style="font-weight:600;color:#F4A623">${dur(r._startTs,r._endTs||r._ts)}</td>
+      </tr>`).join('')}</tbody>
+    </table><div class="td-foot">Total: ${allResponses.length} resposta(s)</div></div>`;
+  }
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────
+renderPreNav();
+renderPosNav();
+</script>
+</body>
+</html>
